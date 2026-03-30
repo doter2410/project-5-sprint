@@ -28,10 +28,17 @@ func (t *Training) Parse(datastring string) (err error) {
 	if err != nil {
 		return fmt.Errorf("parsing stepsCount %s: %w", dataSplit[0], err)
 	}
+	if t.Steps <= 0 {
+		return fmt.Errorf("missing step count %d", t.Steps)
+
+	}
 	t.TrainingType = dataSplit[1]
 	t.Duration, err = time.ParseDuration(dataSplit[2])
 	if err != nil {
 		fmt.Errorf("invalid duration format %s: %w", dataSplit[2], err)
+	}
+	if t.Duration <= 0 {
+		return fmt.Errorf("duration must be positive")
 	}
 	return nil
 
